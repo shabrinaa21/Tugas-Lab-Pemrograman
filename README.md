@@ -110,7 +110,7 @@ Pada tahap ini, 50 masalah diseleksi menggunakan lima kriteria penilaian, yaitu 
 | 2 | 46 | Pesanan UMKM tercecer dari berbagai kanal 
 | 3 | 22 | Kesulitan menemukan pekerjaan part-time terverifikasi 
 | 4 | 20 | Mahasiswa kesulitan menemukan proyek nyata untuk portofolio 
-| 5 | 7 | Kesulitan menemukan roommate yang cocok 
+| 5 | 16 | UMKM kesulitan mengelola kalender konten dan leads 
 
 ## Prototype Produk
 Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun dari ide pilihan Kelompok 3. Semua bisa dibuka langsung di browser dan di-hosting gratis di GitHub Pages.
@@ -121,5 +121,5 @@ Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun da
 | ProyekIn | Platform proyek nyata dari UMKM dan komunitas untuk portofolio mahasiswa | No. 20 | [Buka](https://nisazkasyaulahapsari-tech.github.io/s/) |
 | LOKA | Dashboard pesanan dari semua kanal penjualan dalam satu tempat | No. 46 | [Buka](https://shabrinaa21.github.io/Loka/) |
 | KerjaKita | Dashboard Mencari Pekerjaan Parttime | No. 22 | [Buka]( https://alyciasandra.github.io/Lab.-Pemrograman/) |
-
+| KALA | Kalender konten terpadu dan pelacakan leads untuk UMKM | No. 16 |
 
