@@ -12,7 +12,7 @@ function localDateTime(date,time){return new Date(`${date}T${time}:00+07:00`).to
 async function loadCatalog(){
  if(sb){const [a,b]=await Promise.all([sb.from("services").select("*").eq("is_active",true).order("name"),sb.from("staff").select("*").eq("is_active",true).order("name")]);if(!a.error&&!b.error&&a.data.length&&b.data.length){services=a.data;staff=b.data}else{notify("Database belum memiliki layanan/stylist. Menampilkan data contoh.");services=demoServices;staff=demoStaff}}
  else{services=demoServices;staff=demoStaff}
- $("#serviceGrid").innerHTML=services.map((s,i)=>`<article class="service-card"><div class="service-image"><img src="${escapeHtml(s.image_url||demoServices[i%demoServices.length].image_url)}" alt="${escapeHtml(s.name)}" loading="lazy"></div><div class="service-info"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.description||"Layanan salon profesional untukmu.")}</p><div class="service-meta"><b>${fmt(s.price)}</b><span>◷ ${s.duration_minutes} min</span></div></div></article>`).join("");
+ $("#serviceGrid").innerHTML=services.map((s,i)=>`<article class="service-card" data-service-id="${escapeHtml(s.id)}"><div class="service-image"><img src="${escapeHtml(s.image_url||demoServices[i%demoServices.length].image_url)}" alt="${escapeHtml(s.name)}" loading="lazy"></div><div class="service-info"><h3>${escapeHtml(s.name)}</h3><p>${escapeHtml(s.description||"Layanan salon profesional untukmu.")}</p><div class="service-meta"><b>${fmt(s.price)}</b><span>◷ ${s.duration_minutes} min</span></div></div></article>`).join("");
  $("#serviceSelect").innerHTML='<option value="">Pilih layanan</option>'+services.map(s=>`<option value="${s.id}">${escapeHtml(s.name)} · ${fmt(s.price)}</option>`).join("");
  $("#staffSelect").innerHTML='<option value="">Pilih stylist</option>'+staff.map(s=>`<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("");
 }
@@ -43,6 +43,10 @@ $("#customerBookingForm").addEventListener("submit",async e=>{
  finally{btn.disabled=false;btn.innerHTML='Confirm my booking <span>→</span>'}
 });
 function closeSuccess(){$("#successModal").classList.remove("show")}$("#closeSuccess").onclick=closeSuccess;$("#doneSuccess").onclick=closeSuccess;
+$("#successModal").addEventListener("click",e=>{if(e.target.id==="successModal")closeSuccess()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSuccess()});
+$("#serviceGrid").addEventListener("click",e=>{const card=e.target.closest(".service-card[data-service-id]");if(!card)return;const id=card.dataset.serviceId;$("#serviceSelect").value=id;document.querySelectorAll(".service-card").forEach(c=>c.classList.toggle("is-selected",c===card));getSlots();$("#booking")?.scrollIntoView({behavior:"smooth"});notify("Layanan dipilih. Lanjutkan pilih stylist & jadwal.")});
+document.querySelectorAll(".customer-nav nav a").forEach(a=>a.addEventListener("click",()=>$(".customer-nav").classList.remove("mobile-open")));
 $("#lookupForm").addEventListener("submit",async e=>{e.preventDefault();const f=new FormData(e.target),code=f.get("code").trim(),phone=f.get("phone").trim(),out=$("#lookupResult");out.textContent="Memeriksa...";
  if(sb){const {data,error}=await sb.rpc("lookup_booking",{p_booking_code:code,p_phone:phone});if(error||!data){out.textContent="Booking tidak ditemukan. Periksa kode dan nomor WhatsApp.";return}out.textContent=`${data.service_name} · ${data.status} · ${new Date(data.starts_at).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}`}
  else{const b=demoBookings.find(x=>x.booking_code.toLowerCase()===code.toLowerCase()&&x.phone===phone);out.textContent=b?`${b.service_name} · ${b.status} · ${b.date} ${b.starts_at.slice(11,16)}`:"Data demo hanya tersedia di browser tempat booking dibuat."}
