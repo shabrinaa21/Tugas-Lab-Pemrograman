@@ -5,7 +5,7 @@
     UMKM_NAME: "KALA Studio Craft",
     UMKM_TAGLINE: "Handmade. Estetik. Penuh Makna.",
     UMKM_WHATSAPP: "6281234567890",
-    STORAGE_KEY: "kala_umkm_data_v3",
+    STORAGE_KEY: "kala_umkm_data_v3_final",
     SUPABASE_URL: "",
     SUPABASE_ANON_KEY: ""
   };
@@ -141,7 +141,7 @@
         },
         {
           id: "ld-2",
-          name: "Raka Pratama",
+          name: "Rafael Bravie",
           phone: "085712349902",
           source: "TikTok",
           contentId: "cnt-2",
@@ -205,7 +205,7 @@
           id: "ntf-1",
           type: "lead",
           title: "Lead baru masuk dari TikTok",
-          message: "Raka Pratama menanyakan Paket 5 Keychain Daisy (Rp75.000). Segera sapa via WA!",
+          message: "Rafael Bravie menanyakan Paket 5 Keychain Daisy (Rp75.000). Segera sapa via WA!",
           time: "Hari ini, 10:15",
           read: false
         },
