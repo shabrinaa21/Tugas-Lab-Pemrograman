@@ -8,17 +8,17 @@
 </head>
 <body>
   <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="index.html">
+    <header class="topbar topbar-public">
+      <a class="sidebar-brand" href="index.html" style="padding:0;border:0;color:var(--ink);">
         <div class="brand-mark" aria-hidden="true">K</div>
         <div>
           <h1 class="brand-title">KALA</h1>
-          <p class="brand-subtitle" id="publicBrandSubtitle">Halaman Link-in-Bio &amp; Lead Capture UMKM</p>
+          <p class="brand-subtitle" style="color:var(--ink-muted);">Link-in-Bio &amp; Lead Capture UMKM</p>
         </div>
       </a>
 
       <div class="topbar-actions">
-        <span class="badge badge-neutral" id="publicStorageBadge">Mode Lokal</span>
+        <span class="badge badge-emerald" id="publicStorageBadge">Mode Lokal</span>
         <a class="btn btn-primary btn-sm" href="admin.html">Dashboard Admin &rarr;</a>
       </div>
     </header>
@@ -29,19 +29,18 @@
           <span class="hero-eyebrow">Link-in-Bio Resmi UMKM</span>
           <h2 id="publicHeroTitle">KALA Studio Craft</h2>
           <p id="publicHeroTagline">
-            Lihat katalog produk pilihan dan promo minggu ini, lalu tinggalkan kontak WhatsApp agar admin bisa langsung membantu pesananmu.
+            Pilih produk favorit atau promo minggu ini, lalu tinggalkan kontak WhatsApp agar admin bisa langsung membantu pesananmu.
           </p>
         </div>
-        <a class="btn btn-secondary" href="admin.html">Buka Kalender &amp; Leads Admin</a>
+        <a class="btn btn-dark" href="admin.html">Buka Dashboard KALA</a>
       </section>
 
       <div class="public-grid">
-        <!-- LEFT: FORM MINAT / LEAD CAPTURE -->
         <section class="panel" aria-label="Form Minat Produk">
           <div class="panel-header">
             <div>
               <h3>Tanya Produk / Daftar Pre-Order</h3>
-              <p class="muted-sm">Data yang dikirim langsung tercatat sebagai Lead Baru di Dashboard Admin KALA.</p>
+              <p class="muted-sm">Otomatis tercatat sebagai Lead Baru &amp; memunculkan notifikasi di Dashboard Admin KALA.</p>
             </div>
           </div>
 
@@ -96,13 +95,12 @@
           <div id="publicSuccessBox" class="success-box is-hidden">
             <div id="publicSuccessText"></div>
             <div class="quick-buttons">
-              <a class="btn btn-primary btn-sm" id="publicWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Lanjut Chat WhatsApp</a>
+              <a class="btn btn-emerald btn-sm" id="publicWaLink" href="https://wa.me/" target="_blank" rel="noopener noreferrer">Lanjut Chat WhatsApp</a>
               <a class="btn btn-secondary btn-sm" href="admin.html">Cek di Dashboard Admin</a>
             </div>
           </div>
         </section>
 
-        <!-- RIGHT: CATALOG & ACTIVE CAMPAIGNS -->
         <div class="stack-list">
           <section class="panel" aria-label="Pilihan Produk Populer">
             <div class="panel-header">
@@ -117,7 +115,7 @@
           <section class="panel" aria-label="Konten & Promo Terbaru">
             <div class="panel-header">
               <div>
-                <h3>Konten &amp; Promo Terbaru</h3>
+                <h3>Konten &amp; Promo Minggu Ini</h3>
                 <p class="muted-sm">Tersinkronisasi otomatis dari Kalender Konten Admin.</p>
               </div>
             </div>
@@ -129,7 +127,7 @@
 
     <footer class="app-footer">
       <span><strong>KALA</strong> — Plan Content, Catch Every Lead (Masalah No. 50)</span>
-      <span><a href="admin.html" class="link-btn">Masuk sebagai Admin UMKM</a></span>
+      <span><a href="admin.html" class="link-btn">Masuk Dashboard Admin &rarr;</a></span>
     </footer>
   </div>
 

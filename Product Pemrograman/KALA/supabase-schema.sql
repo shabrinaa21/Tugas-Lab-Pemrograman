@@ -5,11 +5,14 @@ create table if not exists public.kala_contents (
   id text primary key,
   title text not null,
   date date not null,
+  time text default '12:00',
   platform text not null default 'Instagram',
-  format text default 'Reels / Video Pendek',
+  format text default 'Product Video',
   pillar text default 'Promosi',
+  caption text default '',
+  hashtags text default '',
+  goal text default 'Increase Engagement',
   status text not null default 'Ide',
-  notes text default '',
   created_at timestamptz not null default now()
 );
 
@@ -31,19 +34,11 @@ create index if not exists idx_kala_contents_date on public.kala_contents (date)
 create index if not exists idx_kala_leads_status on public.kala_leads (status);
 create index if not exists idx_kala_leads_followup on public.kala_leads (followup_date);
 
--- Aktifkan Row Level Security (RLS)
 alter table public.kala_contents enable row level security;
 alter table public.kala_leads enable row level security;
 
--- Policy terbuka untuk prototipe statis (sesuaikan dengan auth jika naik ke produksi)
 create policy "Allow public read/write contents"
-  on public.kala_contents
-  for all
-  using (true)
-  with check (true);
+  on public.kala_contents for all using (true) with check (true);
 
 create policy "Allow public read/write leads"
-  on public.kala_leads
-  for all
-  using (true)
-  with check (true);
+  on public.kala_leads for all using (true) with check (true);
