@@ -96,7 +96,6 @@ window.LOKA_CONFIG = {
 3. Upload seluruh isi folder proyek ke **root repository**, bukan folder pembungkus ZIP.
 4. Pastikan `index.html` berada langsung di root repository.
 5. Pastikan file berikut juga berada di root:
-   - `admin.html`
    - `admin.js`
    - `config.js`
    - `customer.js`
@@ -111,9 +110,8 @@ window.LOKA_CONFIG = {
 Jika username GitHub kamu adalah `USERNAME` dan nama repository adalah `loka-order-management`, alamat website akan menjadi:
 
 - Dashboard LOKA: `https://USERNAME.github.io/loka-order-management/`
-- Halaman admin: `https://USERNAME.github.io/loka-order-management/admin.html`
 
-`index.html` dan `admin.html` pada prototype ini sama-sama membuka dashboard pengelola. Keduanya belum merupakan dua aplikasi dengan hak akses yang berbeda.
+`index.html` pada prototype ini langsung membuka dashboard pengelola (belum ada halaman/hak akses terpisah untuk pelanggan).
 
 ---
 
@@ -149,9 +147,8 @@ Perilaku ini masih berupa logika frontend dan perlu diuji serta dipindahkan ke t
 ## 5. Struktur file proyek
 
 ```text
-LOKA-Repository/
+LOKA/
 ├── index.html
-├── admin.html
 ├── admin.js
 ├── config.js
 ├── customer.js
@@ -162,7 +159,6 @@ LOKA-Repository/
 
 Keterangan:
 - `index.html` — halaman utama dashboard LOKA.
-- `admin.html` — entry point dashboard admin pada prototype.
 - `admin.js` — logika dashboard, pesanan, produk, analitik, dan notifikasi.
 - `config.js` — tempat konfigurasi awal Supabase.
 - `customer.js` — kerangka pengembangan fitur sisi pelanggan.
