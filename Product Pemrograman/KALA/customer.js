@@ -8,7 +8,7 @@
     { name: "Souvenir Event / Seminar (15 pcs)", price: 225000, tag: "Grosir", desc: "Bisa pilih warna tema acara kampus." }
   ];
 
-  let appData = { contents: [], leads: [] };
+  let appData = { contents: [], leads: [], notifications: [] };
 
   function escapeHtml(str) {
     return String(str || "")
@@ -34,12 +34,11 @@
   }
 
   function renderCatalog() {
-    const grid = document.getElementById("publicCatalogGrid");
-    grid.innerHTML = FEATURED_PRODUCTS.map(
+    document.getElementById("publicCatalogGrid").innerHTML = FEATURED_PRODUCTS.map(
       (p, idx) => `
       <div class="product-card">
         <div>
-          <span class="badge badge-accent">${escapeHtml(p.tag)}</span>
+          <span class="badge badge-orange">${escapeHtml(p.tag)}</span>
           <h4>${escapeHtml(p.name)}</h4>
           <p class="muted-sm">${escapeHtml(p.desc)}</p>
         </div>
@@ -63,34 +62,31 @@
         .map((c) => `<option value="${c.id}">[${escapeHtml(c.platform)}] ${escapeHtml(c.title)}</option>`)
         .join("");
 
-    if (active.length === 0) {
-      list.innerHTML = `<div class="muted-sm">Belum ada promo terjadwal saat ini.</div>`;
-      return;
-    }
-
-    list.innerHTML = active
-      .map(
-        (c) => `
-      <div class="list-item">
-        <div class="list-item-main">
-          <p class="list-item-title">${escapeHtml(c.title)}</p>
-          <div class="list-item-meta">
-            <span class="badge badge-neutral">${escapeHtml(c.platform)}</span>
-            <span>${escapeHtml(c.pillar)}</span>
+    list.innerHTML = active.length
+      ? active
+          .map(
+            (c) => `
+          <div class="list-item">
+            <div class="list-item-main">
+              <p class="list-item-title">${escapeHtml(c.title)}</p>
+              <div class="list-item-meta">
+                <span class="badge badge-emerald">${escapeHtml(c.platform)}</span>
+                <span>${escapeHtml(c.goal)}</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-xs" data-pick-campaign="${c.id}">Tanya</button>
           </div>
-        </div>
-        <button type="button" class="btn btn-ghost btn-xs" data-pick-campaign="${c.id}">Tanya</button>
-      </div>
-    `
-      )
-      .join("");
+        `
+          )
+          .join("")
+      : `<div class="muted-sm">Belum ada promo terjadwal saat ini.</div>`;
   }
 
   async function init() {
     const cfg = window.KalaConfig;
     document.getElementById("publicHeroTitle").textContent = cfg.UMKM_NAME;
     document.getElementById("publicHeroTagline").textContent =
-      `${cfg.UMKM_TAGLINE} Pilih produk atau isi form di bawah agar admin bisa langsung membantu pesananmu.`;
+      `${cfg.UMKM_TAGLINE} Pilih produk favorit atau isi form di bawah agar admin bisa langsung membantu pesananmu.`;
     document.getElementById("publicStorageBadge").textContent = window.KalaStore.isSupabaseEnabled()
       ? "Terhubung Supabase"
       : "Mode Lokal";
@@ -120,7 +116,7 @@
         document.getElementById("pubContentRef").value = c.id;
         document.getElementById("pubSource").value = c.platform;
         document.getElementById("pubName").focus();
-        showToast(`Sumber konten "${c.title}" dipilih.`);
+        showToast(`Konten "${c.title}" dipilih.`);
       }
     }
   });
@@ -141,13 +137,13 @@
       notes: document.getElementById("pubNotes").value.trim()
     };
 
-    await window.KalaStore.saveLead(lead, appData);
+    await window.KalaStore.saveLead(lead, appData, true);
 
     const waMsg = `Halo admin ${window.KalaConfig.UMKM_NAME}, saya ${lead.name} dari ${lead.source}. Saya tertarik dengan ${lead.product}.${lead.notes ? " Catatan: " + lead.notes : ""}`;
     const waUrl = `https://wa.me/${window.KalaConfig.UMKM_WHATSAPP}?text=${encodeURIComponent(waMsg)}`;
 
     document.getElementById("publicSuccessText").textContent =
-      `Terima kasih ${lead.name}! Data minatmu untuk "${lead.product}" sudah tercatat di Dashboard Admin KALA.`;
+      `Terima kasih ${lead.name}! Data minatmu untuk "${lead.product}" sudah tercatat sebagai Lead Baru di Dashboard Admin KALA.`;
     document.getElementById("publicWaLink").setAttribute("href", waUrl);
     document.getElementById("publicSuccessBox").classList.remove("is-hidden");
 
