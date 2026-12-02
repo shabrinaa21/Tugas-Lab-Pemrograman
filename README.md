@@ -121,5 +121,5 @@ Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun da
 | ProyekIn | Platform proyek nyata dari UMKM dan komunitas untuk portofolio mahasiswa | No. 20 | [`Product Pemrograman/ProyekIn/`](./Product%20Pemrograman/ProyekIn/) | [Buka](https://nisazkasyaulahapsari-tech.github.io/s/) |
 | LOKA | Dashboard pesanan dari semua kanal penjualan dalam satu tempat | No. 46 | [`Product Pemrograman/LOKA/`](./Product%20Pemrograman/LOKA/) | [Buka](https://shabrinaa21.github.io/Loka/) |
 | KerjaKita | Dashboard mencari pekerjaan part-time | No. 22 | [`Product Pemrograman/KerjaKita/`](./Product%20Pemrograman/KerjaKita/) | [Buka](https://alyciasandra.github.io/Lab.-Pemrograman/) |
-| KALA | Kalender konten terpadu dan pelacakan leads untuk UMKM | No. 16 | [`Product Pemrograman/KALA/`](./Product%20Pemrograman/KALA/) | [Buka](https://shabrinaa21.github.io/Tugas-Lab-Pemrograman/Product%20Pemrograman/KALA/) |
+| KALA | Kalender konten terpadu dan pelacakan leads untuk UMKM | No. 16 | [`Product Pemrograman/KALA/`](./Product%20Pemrograman/KALA/) | [Buka](https://github.com/shabrinaa21/Tugas-Lab-Pemrograman/tree/main/Product%20Pemrograman/KALA) |
 
