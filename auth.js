@@ -61,8 +61,11 @@
           <p style="margin:0 0 22px;color:#77738b;font-size:14px">${mode === 'login' ? 'Login untuk menyimpan lowongan dan melamar.' : 'Sign up untuk mulai mencari pekerjaan yang sesuai.'}</p>
           <form id="kk-auth-form" style="display:grid;gap:12px">
             ${mode === 'signup' ? `<label style="font-size:13px;font-weight:700">Nama lengkap<input name="name" required placeholder="Nama kamu" autocomplete="name" style="${field}"></label>` : ''}
-            <label style="font-size:13px;font-weight:700">Email<input name="email" type="email" required placeholder="nama@email.com" autocomplete="email" value="${esc(pendingEmail)}" style="${field}"></label>
+            <label style="font-size:13px;font-weight:700">Email<input name="email" type="email" required placeholder="nama@email.com" autocomplete="email" value="${esc(pendingEmail || localStorage.getItem('kk_email'))}" style="${field}"></label>
             <label style="font-size:13px;font-weight:700">Password<input name="password" type="password" required minlength="6" placeholder="Minimal 6 karakter" autocomplete="${mode === 'login' ? 'current-password' : 'new-password'}" style="${field}"></label>
+            ${mode === 'signup'
+              ? `<label style="font-size:13px;font-weight:700">Konfirmasi password<input name="confirm" type="password" required minlength="6" placeholder="Ketik ulang password" autocomplete="new-password" style="${field}"></label>`
+              : `<label style="display:flex;align-items:center;gap:8px;margin:0;font-size:13px;color:#4a4560;cursor:pointer"><input name="remember" type="checkbox" ${localStorage.getItem('kk_remember') === '0' ? '' : 'checked'} style="width:16px;height:16px;accent-color:#5b3df5">Ingat saya</label>`}
             <div id="kk-auth-message" role="status" style="font-size:13px;color:${isError ? '#c0392b' : '#287a55'}">${esc(message)}</div>
             <button id="kk-auth-submit" type="submit" style="border:0;border-radius:11px;padding:14px;background:#5b3df5;color:white;font-weight:700;font-size:15px;cursor:pointer">${mode === 'login' ? 'Login' : 'Sign Up'}</button>
           </form>
@@ -83,6 +86,15 @@
       const name = String(form.get('name') || '').trim();
       const submit = document.getElementById('kk-auth-submit');
       const msg = document.getElementById('kk-auth-message');
+      if (mode === 'signup' && password !== String(form.get('confirm') || '')) {
+        msg.textContent = 'Konfirmasi password tidak sama.';
+        msg.style.color = '#c0392b';
+        return;
+      }
+      const remember = mode === 'signup' || form.get('remember') === 'on';
+      localStorage.setItem('kk_remember', remember ? '1' : '0');
+      if (remember) localStorage.setItem('kk_email', email);
+      else localStorage.removeItem('kk_email');
       submit.disabled = true; submit.textContent = 'Memproses...'; msg.textContent = '';
       try {
         if (mode === 'signup') {
