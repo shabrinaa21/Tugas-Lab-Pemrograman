@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbe3ee">
+<title>BOOKITA | Booking salon online tanpa jadwal bentrok</title>
+<meta name="description" content="Coba contoh aplikasi booking salon BOOKITA: laman pelanggan dan dashboard admin. Tertarik? Hubungi lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf3f8;--bg2:#f8d3e4;--ink:#2b1f2a;--muted:#7a5f70;--rose:#c6446f;--rose-d:#a5335a;--card:rgba(255,255,255,.82);--solid:#fff;--line:#f1d6e3;--soft:#fbe6f0;--shadow:0 18px 50px rgba(198,68,111,.14);--wa:#1faa59}
+[data-theme=dark]{--bg:#1c1219;--bg2:#3a1a2c;--ink:#fbeef5;--muted:#c3a5b6;--rose:#e0628f;--rose-d:#f07ba3;--card:rgba(44,28,40,.85);--solid:#2a1a26;--line:#4a2f40;--soft:#3a2234;--shadow:0 18px 50px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);line-height:1.6;background:var(--bg);overflow-x:hidden;transition:background .4s,color .4s}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 50% at 85% 25%,var(--bg2),transparent 70%),radial-gradient(50% 40% at 10% 90%,var(--soft),transparent 70%)}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;background:var(--bg2);animation:drift 14s ease-in-out infinite alternate}
+.orb.a{width:340px;height:340px;right:-80px;top:18%}
+.orb.b{width:280px;height:280px;left:-90px;top:62%;animation-duration:18s;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-40px,50px) scale(1.15)}}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:12px}
+/* nav */
+.nav{position:sticky;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;max-width:1120px;margin:12px auto 0;padding:10px 12px 10px 26px;display:flex;align-items:center;gap:12px;border-radius:999px;background:var(--card);backdrop-filter:blur(14px);box-shadow:var(--shadow);border:1px solid var(--line);width:calc(100% - 28px)}
+.logo{font-weight:800;font-size:1.5rem;letter-spacing:-.03em;color:var(--rose);text-decoration:none;margin-right:auto}
+.icon-btn{width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:1.2rem;cursor:pointer;transition:transform .3s}
+.icon-btn:hover{transform:rotate(180deg)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:999px;background:var(--rose);color:#fff;transition:transform .2s,background .2s,box-shadow .2s;box-shadow:0 8px 22px rgba(198,68,111,.28)}
+.btn:hover{background:var(--rose-d);transform:translateY(-2px)}
+.btn.ghost{background:var(--solid);color:var(--rose);box-shadow:none;border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.wa{background:var(--wa);box-shadow:0 8px 22px rgba(31,170,89,.3)}
+.btn.wa:hover{background:#188a48}
+.btn.sm{padding:12px 22px}
+/* hero */
+.hero{padding:60px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+h1,h2,h3{letter-spacing:-.04em;line-height:1.05;font-weight:800}
+h1{font-size:clamp(2.6rem,6.4vw,4.8rem);margin-bottom:22px}
+h1 .w{display:inline-block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+h1 .w:nth-child(2){animation-delay:.08s}h1 .w:nth-child(3){animation-delay:.16s}h1 .w:nth-child(4){animation-delay:.24s}h1 .w:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.lead{font-size:1.3rem;color:var(--muted);max-width:30em;margin-bottom:26px;line-height:1.5;animation:rise .8s .4s both}
+.pill-field{display:flex;align-items:center;gap:18px;background:var(--card);border-radius:999px;padding:6px 8px 6px 30px;box-shadow:var(--shadow);max-width:560px;border:1px solid var(--line);animation:rise .8s .5s both}
+.pill-field label{font-weight:600;font-size:.95rem;white-space:nowrap;color:var(--muted)}
+.pill-field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-weight:700;font-size:1.15rem;color:var(--ink);padding:16px 12px 16px 0}
+.pill-field input:focus{outline:none}
+.pill-field:focus-within{border-color:var(--rose)}
+.hint{font-size:.9rem;color:var(--muted);margin:10px 0 24px 6px;animation:rise .8s .55s both}
+.actions{display:flex;gap:12px;flex-wrap:wrap;animation:rise .8s .6s both}
+.sim{background:var(--card);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);animation:rise .9s .3s both,bob 6s 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.sim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sim-head b{font-size:1.35rem;letter-spacing:-.03em}
+.tag{font-size:.78rem;background:var(--soft);color:var(--rose);padding:4px 12px;border-radius:99px;font-weight:700}
+.sim .lb{display:block;font-size:.85rem;font-weight:700;margin:14px 0 8px;color:var(--muted)}
+select{width:100%;font:inherit;font-weight:600;color:var(--ink);padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--solid)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--solid);color:var(--ink);border-radius:14px;padding:9px 14px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s,border-color .15s}
+.chip:hover:not([disabled]){border-color:var(--rose);transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff;animation:pop .3s}
+.chip[disabled]{text-decoration:line-through;opacity:.45;cursor:not-allowed}
+@keyframes pop{50%{transform:scale(1.12)}}
+.sim-result{margin-top:14px;font-size:.92rem;color:var(--muted);min-height:3em}
+.sim-result b{color:#1f9a5a}
+/* sections */
+section.block{padding:72px 0}
+.eyebrow{display:block;font-weight:700;color:var(--rose);margin-bottom:10px;font-size:.95rem}
+.head{max-width:680px;margin-bottom:34px}
+.head h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.head p{color:var(--muted);margin-top:12px;font-size:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .ic{font-size:2rem;display:inline-block;animation:wiggle 3.5s ease-in-out infinite}
+.card:nth-child(2) .ic{animation-delay:.5s}.card:nth-child(3) .ic{animation-delay:1s}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}92%{transform:rotate(10deg)}}
+.card h3{font-size:1.35rem;margin:10px 0 6px}
+.card p{color:var(--muted)}
+.tabs{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin-bottom:22px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:11px 24px;border-radius:999px;cursor:pointer;transition:all .25s}
+.tabs button[aria-selected=true]{background:var(--rose);color:#fff}
+.tabpanel{display:none}.tabpanel.on{display:grid}
+/* contoh aplikasi */
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.app{display:flex;flex-direction:column;gap:16px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:22px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.app:hover{transform:translateY(-8px);border-color:var(--rose)}
+.mock{border-radius:18px;background:var(--solid);border:1px solid var(--line);overflow:hidden;height:210px}
+.mock .bar{height:26px;background:var(--soft);display:flex;gap:5px;align-items:center;padding:0 12px}
+.mock .bar i{width:8px;height:8px;border-radius:50%;background:var(--bg2)}
+.mock .bar span{margin-left:10px;font-size:.7rem;color:var(--muted);font-weight:600}
+.mock .in{padding:14px;display:grid;gap:10px}
+.sk{height:10px;border-radius:6px;background:var(--line)}
+.sk.k{width:55%;background:var(--bg2)}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slots s{height:30px;border-radius:10px;border:1.5px solid var(--line);animation:pick 7.2s infinite}
+.slots s:nth-child(1){animation-delay:0s}.slots s:nth-child(2){animation-delay:1.2s}.slots s:nth-child(3){animation-delay:2.4s}
+.slots s:nth-child(4){animation-delay:3.6s}.slots s:nth-child(5){animation-delay:4.8s}.slots s:nth-child(6){animation-delay:6s}
+@keyframes pick{0%,16%{background:var(--rose);border-color:var(--rose);transform:scale(1.06)}20%,100%{background:transparent;border-color:var(--line);transform:none}}
+.btnmock{height:30px;border-radius:99px;background:var(--rose);width:60%;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 8px rgba(198,68,111,.18)}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpis s{height:34px;border-radius:10px;background:var(--soft);border:1px solid var(--line);animation:kpi 3s ease-in-out infinite}
+.kpis s:nth-child(2){animation-delay:.4s}.kpis s:nth-child(3){animation-delay:.8s}
+@keyframes kpi{50%{background:var(--bg2)}}
+.bars{display:flex;align-items:flex-end;gap:7px;height:70px}
+.bars s{flex:1;border-radius:6px 6px 0 0;background:var(--rose);opacity:.85;transform-origin:bottom;animation:grow 3.6s ease-in-out infinite}
+.bars s:nth-child(1){height:40%}.bars s:nth-child(2){height:65%;animation-delay:.2s}.bars s:nth-child(3){height:50%;animation-delay:.4s}.bars s:nth-child(4){height:85%;animation-delay:.6s}.bars s:nth-child(5){height:60%;animation-delay:.8s}.bars s:nth-child(6){height:95%;animation-delay:1s}.bars s:nth-child(7){height:75%;animation-delay:1.2s}
+@keyframes grow{0%{transform:scaleY(.15)}35%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.app h3{font-size:1.6rem}
+.app p{color:var(--muted);margin-top:-8px}
+.app .go{font-weight:800;color:var(--rose)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;margin-bottom:14px}
+.step h3{font-size:1.2rem;margin-bottom:6px}.step p{color:var(--muted);font-size:.95rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px;margin-bottom:10px;max-width:800px}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details p{color:var(--muted);margin-top:10px}
+/* kontak */
+.contact{background:linear-gradient(135deg,var(--rose),#e4799f);color:#fff;border-radius:36px;padding:48px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.15);animation:drift 9s ease-in-out infinite alternate}
+.contact h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:12px}
+.contact ul{list-style:none;padding:0;display:grid;gap:6px;opacity:.95}
+.contact li::before{content:"✓ ";font-weight:800}
+.contact .cta{position:relative;z-index:1;text-align:center}
+.contact .btn{background:#fff;color:#14783f;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:1.1rem;padding:18px 30px;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%,100%{box-shadow:0 0 0 22px rgba(255,255,255,0)}}
+.contact .num{display:block;margin-top:12px;font-weight:700;font-size:1.05rem}
+.contact .num a{text-underline-offset:4px}
+footer{padding:30px 0 100px;color:var(--muted);font-size:.9rem;text-align:center}
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 28px rgba(31,170,89,.45);text-decoration:none;animation:pulse2 2.6s infinite}
+.fab svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(31,170,89,.55)}70%,100%{box-shadow:0 0 0 20px rgba(31,170,89,0)}}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .hero .wrap,.apps,.contact{grid-template-columns:1fr}
+ .grid3,.tabpanel.on{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .contact{padding:34px 26px}
+ .pill-field{flex-wrap:wrap;border-radius:30px;padding:14px 22px;gap:2px}
+ .pill-field input{width:100%;padding:6px 0 8px}
+}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.nav .btn{padding:12px 16px;font-size:.88rem}.nav{padding-left:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div>
+
+<header class="nav">
+ <a class="logo" href="#">BOOKITA</a>
+ <button class="icon-btn" id="themeBtn" aria-label="Ganti tema terang atau gelap">◐</button>
+ <a class="btn" href="https://wa.me/6285939207396?text=Halo%20BOOKITA%2C%20saya%20tertarik%20dengan%20aplikasi%20booking%20salon." target="_blank" rel="noopener">Hubungi WhatsApp</a>
+</header>
+
+<main>
+<section class="hero"><div class="wrap">
+ <div>
+  <h1><span class="w">Booking</span> <span class="w">salon</span> <span class="w">tanpa</span> <span class="w">jadwal</span> <span class="w">bentrok.</span></h1>
+  <p class="lead">Lihat bagaimana pelanggan bisa pilih jam sendiri dan bagaimana kamu memantau booking lewat dashboard. Coba simulasi BOOKITA tanpa daftar.</p>
+  <div class="pill-field"><label for="bizName">Nama usahamu</label><input id="bizName" value="Temcy Salon" maxlength="40" autocomplete="off"></div>
+  <p class="hint">Ganti nama usaha untuk melihat tampilannya di simulasi booking.</p>
+  <div class="actions"><a class="btn" href="#contoh">Coba demo</a><a class="btn wa" href="https://wa.me/6285939207396?text=Halo%20BOOKITA%2C%20saya%20tertarik%20dengan%20aplikasi%20booking%20salon." target="_blank" rel="noopener">Hubungi WhatsApp</a></div>
+ </div>
+ <div class="sim" aria-label="Simulasi booking">
+  <div class="sim-head"><b id="simName">Temcy Salon</b><span class="tag">Simulasi</span></div>
+  <span class="lb">Layanan</span>
+  <select id="simService" aria-label="Layanan"><option>Hair Cut</option><option>Facial</option><option>Nail Art</option><option>Makeup</option></select>
+  <span class="lb">Tanggal</span><div class="chips" id="simDates"></div>
+  <span class="lb">Jam tersedia</span><div class="chips" id="simSlots"></div>
+  <div class="sim-result" id="simResult" aria-live="polite">Pilih jam dulu</div>
+ </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+ <div class="head rv"><span class="eyebrow">Kenal situasi ini?</span><h2>Salon ramai, jadwal malah berantakan.</h2></div>
+ <div class="grid3">
+  <div class="card rv"><span class="ic">📅</span><h3>Jadwal bentrok</h3><p>Dua pelanggan dijanjikan jam yang sama karena pesanan dicatat lewat chat dan buku.</p></div>
+  <div class="card rv"><span class="ic">🙈</span><h3>Pelanggan tidak datang</h3><p>Slot kosong tanpa kabar, padahal pelanggan lain sebenarnya mau jam itu.</p></div>
+  <div class="card rv"><span class="ic">🧾</span><h3>Rekap manual</h3><p>Pendapatan dan gaji karyawan dihitung ulang tiap akhir bulan.</p></div>
+ </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+ <div class="head rv"><span class="eyebrow">Kenapa BOOKITA</span><h2>Semua yang dibutuhkan salon, dalam satu tempat.</h2></div>
+ <div class="tabs rv" role="tablist"><button role="tab" aria-selected="true" data-tab="p">Untuk pelanggan</button><button role="tab" aria-selected="false" data-tab="o">Untuk pemilik</button></div>
+ <div class="grid3 tabpanel on" id="tab-p">
+  <div class="card"><span class="ic">🕒</span><h3>Pilih jam sendiri</h3><p>Slot yang tersedia tampil langsung, tanpa bolak-balik chat.</p></div>
+  <div class="card"><span class="ic">📱</span><h3>Cukup dari browser</h3><p>Tidak perlu pasang aplikasi. Buka link booking dari ponsel.</p></div>
+  <div class="card"><span class="ic">💳</span><h3>Bayar DP dengan mudah</h3><p>Unggah bukti bayar, dan status booking langsung jelas.</p></div>
+ </div>
+ <div class="grid3 tabpanel" id="tab-o">
+  <div class="card"><span class="ic">🛡️</span><h3>Tanpa jadwal bentrok</h3><p>Slot dicek ulang saat konfirmasi, jadi satu jam hanya untuk satu pelanggan.</p></div>
+  <div class="card"><span class="ic">✅</span><h3>Verifikasi bukti bayar</h3><p>Cek dan setujui pembayaran dari satu dashboard.</p></div>
+  <div class="card"><span class="ic">📊</span><h3>Pendapatan dan gaji</h3><p>Pendapatan dan gaji karyawan terhitung otomatis, tanpa rekap manual.</p></div>
+ </div>
+</div></section>
+
+<section class="block" id="contoh"><div class="wrap">
+ <div class="head rv"><span class="eyebrow">Contoh aplikasi</span><h2>Coba langsung laman pelanggan dan laman admin.</h2><p>Ini aplikasi contoh dengan data contoh, tanpa login. Booking yang kamu buat di laman pelanggan langsung muncul di laman admin.</p></div>
+ <div class="apps">
+  <a class="app rv" href="demo/index.html" target="_blank" rel="noopener">
+   <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Laman pelanggan</span></div><div class="in"><div class="sk k"></div><div class="sk"></div><div class="slots"><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="btnmock"></div></div></div>
+   <h3>Laman pelanggan</h3><p>Pilih layanan, stylist, tanggal, dan jam. Slot yang sudah terisi tidak bisa dipilih lagi.</p><span class="go">Buka laman pelanggan</span>
+  </a>
+  <a class="app rv" href="demo/admin.html" target="_blank" rel="noopener">
+   <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Dashboard admin</span></div><div class="in"><div class="kpis"><s></s><s></s><s></s></div><div class="bars"><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div><div class="sk"></div></div></div>
+   <h3>Laman admin</h3><p>Lihat reservasi masuk, ubah status, buka kalender, dan cek daftar pelanggan.</p><span class="go">Buka dashboard admin</span>
+  </a>
+ </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+ <div class="head rv"><span class="eyebrow">Cara kerja saat akses dibuka</span><h2>Empat langkah sampai salonmu bisa dibooking.</h2></div>
+ <div class="steps">
+  <div class="step rv"><h3>Isi nama usaha</h3><p>Website booking dan dashboard langsung memakai namamu.</p></div>
+  <div class="step rv"><h3>Atur layanan dan jam</h3><p>Tambah layanan, harga, durasi, dan jam buka.</p></div>
+  <div class="step rv"><h3>Bagikan link</h3><p>Pelanggan pesan sendiri dan bayar DP lewat QR.</p></div>
+  <div class="step rv"><h3>Pantau dari dashboard</h3><p>Verifikasi bukti bayar, lihat pendapatan, hitung gaji.</p></div>
+ </div>
+</div></section>
+
+<section class="block" style="padding-top:0"><div class="wrap">
+ <div class="head rv"><span class="eyebrow">FAQ</span><h2>Pertanyaan yang sering muncul</h2></div>
+ <details class="rv"><summary>Apakah pelanggan perlu memasang aplikasi?</summary><p>Tidak. Pelanggan cukup membuka link booking di browser ponselnya.</p></details>
+ <details class="rv"><summary>Bagaimana kalau dua orang memilih jam yang sama?</summary><p>Slot dicek ulang saat konfirmasi. Yang lebih dulu berhasil memegang slot, yang lain diminta memilih jam lain.</p></details>
+ <details class="rv"><summary>Apa gunanya DP?</summary><p>DP dan bukti bayar membuat pelanggan lebih serius datang. Pelanggan yang berulang kali tidak hadir bisa dikenai DP lebih besar.</p></details>
+ <details class="rv"><summary>Bisa dipakai untuk usaha selain salon?</summary><p>Bisa. Selama usahamu memakai jadwal dan layanan per jam, seperti barbershop, spa, atau studio foto.</p></details>
+ <details class="rv"><summary>Kapan saya bisa mulai memakai?</summary><p>Hubungi kami lewat WhatsApp, lalu kami bantu dari awal sampai salonmu bisa dibooking.</p></details>
+</div></section>
+
+<section class="block" id="kontak" style="padding-top:0"><div class="wrap">
+ <div class="contact rv">
+  <div><h2>Berminat? Hubungi kami lewat WhatsApp.</h2>
+   <ul><li>Prioritas mencoba fitur baru</li><li>Ikut menentukan arah pengembangan</li><li>Tanpa kewajiban berlangganan</li></ul></div>
+  <div class="cta"><a class="btn" href="https://wa.me/6285939207396?text=Halo%20BOOKITA%2C%20saya%20tertarik%20dengan%20aplikasi%20booking%20salon." target="_blank" rel="noopener">Chat WhatsApp sekarang</a>
+   <span class="num"><a href="https://wa.me/6285939207396" target="_blank" rel="noopener">0859-3920-7396</a></span></div>
+ </div>
+</div></section>
+</main>
+
+<footer>© 2026 BOOKITA, platform booking salon online.</footer>
+
+<a class="fab" href="https://wa.me/6285939207396?text=Halo%20BOOKITA%2C%20saya%20tertarik%20dengan%20aplikasi%20booking%20salon." target="_blank" rel="noopener" aria-label="Chat WhatsApp BOOKITA">
+ <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.3.6 4.4 1.7 6.3L3 29l7.1-1.8c1.8 1 3.8 1.5 5.9 1.5 7.2 0 13-5.7 13-12.8S23.200 3 16 3zm0 23.300c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.100 1.100-4.100-.3-.4c-1.100-1.700-1.600-3.600-1.600-5.600C5.300 9.900 10.100 5.300 16 5.300s10.700 4.600 10.700 10.500S21.900 26.300 16 26.300zm5.900-7.900c-.3-.2-1.900-.9-2.200-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200-.2-.3 0-.5.100-.7.100-.1.300-.4.500-.5.200-.2.200-.3.300-.5.100-.2.100-.4 0-.5-.1-.2-.7-1.700-1-2.300-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1 1-1 2.500s1.100 2.900 1.200 3.100c.2.200 2.100 3.300 5.200 4.500 3 1.200 3 .8 3.600.8.600-.1 1.900-.8 2.100-1.500.3-.7.300-1.400.2-1.500-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// Tema terang / gelap
+const root = document.documentElement;
+const saved = (()=>{try{return localStorage.getItem('bk-theme')}catch(e){return null}})();
+if(saved) root.dataset.theme = saved;
+else if(matchMedia('(prefers-color-scheme: dark)').matches) root.dataset.theme = 'dark';
+$('#themeBtn').onclick = () => {
+  const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = t;
+  try{localStorage.setItem('bk-theme', t)}catch(e){}
+};
+
+// Simulasi booking
+const bizInput = $('#bizName');
+const nameOf = () => bizInput.value.trim() || 'Nama usahamu';
+const setLinks = () => document.querySelectorAll('a[href^="demo/"]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + '?usaha=' + encodeURIComponent(nameOf()); });
+bizInput.addEventListener('input', () => { $('#simName').textContent = nameOf(); setLinks(); if(pickedSlot) showResult(); });
+setLinks();
+const days = ['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+const dateBox = $('#simDates'), slotBox = $('#simSlots'), result = $('#simResult');
+let pickedDate = 0, pickedSlot = null;
+const taken = [['10:00','13:00'],['09:00','14:00'],['11:00','15:00'],['10:00','16:00']];
+const slots = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00'];
+function renderDates(){
+  dateBox.innerHTML = '';
+  for(let i=0;i<4;i++){
+    const d = new Date(); d.setDate(d.getDate()+i+1);
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.setAttribute('aria-pressed', i===pickedDate);
+    b.textContent = days[d.getDay()]+' '+d.getDate();
+    b.onclick = () => { pickedDate=i; pickedSlot=null; renderDates(); renderSlots(); };
+    dateBox.appendChild(b);
+  }
+}
+function renderSlots(){
+  slotBox.innerHTML = '';
+  slots.forEach(t => {
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=t;
+    const full = taken[pickedDate].includes(t);
+    b.disabled = full; b.setAttribute('aria-pressed', pickedSlot===t);
+    if(full) b.title='Sudah dipesan';
+    b.onclick = () => { pickedSlot=t; renderSlots(); showResult(); };
+    slotBox.appendChild(b);
+  });
+  if(!pickedSlot) result.textContent = 'Pilih jam dulu';
+}
+function showResult(){
+  const n = document.createElement('span');
+  result.textContent = '';
+  const b = document.createElement('b'); b.textContent = 'Slot terpegang. ';
+  n.append(b, $('#simService').value+' di '+nameOf()+' pukul '+pickedSlot+'. Pelanggan lain tidak bisa memilih jam ini.');
+  result.appendChild(n);
+}
+$('#simService').addEventListener('change', () => { if(pickedSlot) showResult(); });
+renderDates(); renderSlots();
+
+// Tab "Kenapa BOOKITA"
+document.querySelectorAll('.tabs button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x===btn));
+  document.querySelectorAll('.tabpanel').forEach(p => p.classList.toggle('on', p.id==='tab-'+btn.dataset.tab));
+});
+
+
+// Muncul pelan saat di-scroll
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12}) : null;
+document.querySelectorAll('.rv').forEach((el,i) => { el.style.transitionDelay = (i%3)*90+'ms'; io ? io.observe(el) : el.classList.add('in'); });
+</script>
+</body>
+</html>

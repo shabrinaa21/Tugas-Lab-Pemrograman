@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbe3ee">
+<title>Dashboard Admin | BOOKITA Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<div class="layout">
+<aside class="side"><a class="logo" href="../index.html">BOOKITA</a>
+ <button class="on" data-p="overview">Dashboard</button><button data-p="appts">Reservasi</button><button data-p="calendar">Kalender</button><button data-p="customers">Pelanggan</button><button data-p="staff">Karyawan dan gaji</button>
+ <a class="nv bt" href="index.html">Lihat laman pelanggan</a></aside>
+<main class="main">
+ <div class="bar"><div><span class="tag">Demo dashboard admin</span><h2 id="title">Dashboard</h2><p id="sub"></p></div><button class="btn ghost sm" id="reset">Reset data contoh</button></div>
+
+ <section class="panel on" id="p-overview">
+  <div class="metrics" id="metrics"></div>
+  <div class="two"><div class="card"><h3>Reservasi terbaru</h3><div id="recent"></div></div><div class="card"><h3>Status reservasi</h3><div id="status"></div></div></div>
+ </section>
+
+ <section class="panel" id="p-appts"><div class="card">
+  <div class="toolbar"><input id="q" placeholder="Cari nama, kode booking, atau nomor"><select id="sf" style="max-width:200px"><option value="">Semua status</option></select></div>
+  <div class="tw"><table><thead><tr><th>Booking</th><th>Pelanggan</th><th>Layanan</th><th>Stylist</th><th>Jadwal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </div></section>
+
+ <section class="panel" id="p-calendar"><div class="card">
+  <div class="toolbar" style="justify-content:space-between;align-items:center"><button class="btn ghost sm" id="mp" aria-label="Bulan sebelumnya">‹</button><b id="ml"></b><button class="btn ghost sm" id="mn" aria-label="Bulan berikutnya">›</button></div>
+  <div class="cal" id="cal"></div>
+  <h3 style="margin:22px 0 6px;font-size:1.1rem" id="dl"></h3><div id="dlist"></div>
+ </div></section>
+
+ <section class="panel" id="p-customers"><div class="card tw"><table><thead><tr><th>Pelanggan</th><th>WhatsApp</th><th>Total booking</th><th>Booking terakhir</th></tr></thead><tbody id="crows"></tbody></table></div></section>
+
+ <section class="panel" id="p-staff"><div class="card"><p style="color:var(--muted);margin-bottom:12px">Gaji dihitung otomatis dari komisi 40% atas layanan yang berstatus selesai.</p><div class="tw"><table><thead><tr><th>Karyawan</th><th>Layanan selesai</th><th>Pendapatan</th><th>Gaji (komisi 40%)</th></tr></thead><tbody id="srows"></tbody></table></div></div></section>
+</main></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+const $=s=>document.querySelector(s),B=BK,E=B.esc;
+let L=B.load(),panel='overview',month=new Date(),selDay=B.iso(0);
+const titles={overview:['Dashboard','Ringkasan reservasi di '+B.biz()+'.'],appts:['Reservasi','Kelola reservasi yang masuk dari pelanggan.'],calendar:['Kalender','Lihat jadwal reservasi per hari.'],customers:['Pelanggan','Daftar pelanggan yang pernah booking.'],staff:['Karyawan dan gaji','Pendapatan dan gaji karyawan terhitung otomatis.']};
+$('#sf').innerHTML+=Object.entries(B.labels).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+document.querySelectorAll('.side button').forEach(b=>b.onclick=()=>{panel=b.dataset.p;document.querySelectorAll('.side button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+panel));render()});
+const when=b=>B.dateLabel(b.date)+', '+b.slot;
+const sorted=()=>[...L].sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+function setStatus(code,s){const b=L.find(x=>x.code===code);if(!b)return;b.status=s;B.save(L);B.toast('Status '+code+': '+B.labels[s]);render()}
+window.setStatus=setStatus;
+function acts(b){const a=(s,t,c)=>`<button class="btn sm ${c||''}" onclick="setStatus('${b.code}','${s}')">${t}</button>`;
+ if(b.status==='pending')return a('confirmed','Verifikasi','ok')+a('cancelled','Batal','bad');
+ if(b.status==='confirmed')return a('completed','Selesai','ok')+a('no_show','Tidak hadir','bad')+a('cancelled','Batal','bad');
+ return '<small style="color:var(--muted)">-</small>'}
+function overview(){const c=s=>L.filter(b=>b.status===s).length,done=L.filter(b=>b.status==='completed'),rev=done.reduce((n,b)=>n+B.price(b),0),dp=L.filter(b=>['confirmed','completed'].includes(b.status)).reduce((n,b)=>n+Math.round(B.price(b)*B.DP),0);
+ $('#metrics').innerHTML=[['Total reservasi',L.length],['Menunggu verifikasi',c('pending')],['Terkonfirmasi',c('confirmed')],['Selesai',c('completed')],['Tidak hadir',c('no_show')],['Pendapatan',B.rp(rev)]].map(m=>`<div class="metric"><span>${m[0]}</span><b>${m[1]}</b></div>`).join('');
+ $('#recent').innerHTML=[...L].sort((a,b)=>b.created-a.created).slice(0,6).map(b=>`<div class="row"><div><b>${E(b.name)}</b><br><small>${E(B.svc(b.service).name)} · ${when(b)}</small></div><span class="badge b-${b.status}">${B.labels[b.status]}</span></div>`).join('')||'<div class="empty">Belum ada reservasi.</div>';
+ $('#status').innerHTML=Object.entries(B.labels).map(([k,v])=>`<div style="margin-bottom:12px"><div class="row" style="border:0;padding:0"><span>${v}</span><b>${c(k)}</b></div><div class="meter"><i style="width:${L.length?c(k)/L.length*100:0}%"></i></div></div>`).join('')+`<div class="note">DP terverifikasi: <b>${B.rp(dp)}</b></div>`}
+function appts(){const q=$('#q').value.toLowerCase(),f=$('#sf').value;
+ const r=sorted().reverse().filter(b=>(!f||b.status===f)&&(!q||(b.name+b.code+b.phone).toLowerCase().includes(q)));
+ $('#rows').innerHTML=r.map(b=>`<tr><td><b>${E(b.code)}</b></td><td>${E(b.name)}<br><small style="color:var(--muted)">${E(b.phone)}</small></td><td>${E(B.svc(b.service).name)}<br><small style="color:var(--muted)">${B.rp(B.price(b))}</small></td><td>${E(B.stf(b.staff).name)}</td><td>${when(b)}</td><td><span class="badge b-${b.status}">${B.labels[b.status]}</span></td><td><div class="acts">${acts(b)}</div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Tidak ada data.</td></tr>'}
+function calendar(){const y=month.getFullYear(),m=month.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
+ $('#ml').textContent=month.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+ let h=['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(d=>`<div class="h">${d}</div>`).join('')+'<span class="x"></span>'.repeat(first);
+ for(let d=1;d<=n;d++){const k=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),c=L.filter(b=>b.date===k&&b.status!=='cancelled').length;
+  h+=`<button data-d="${k}" class="${k===B.iso(0)?'today ':''}${k===selDay?'sel':''}">${d}${c?`<em>${c}</em>`:''}</button>`}
+ $('#cal').innerHTML=h;$('#cal').querySelectorAll('button').forEach(b=>b.onclick=()=>{selDay=b.dataset.d;calendar()});
+ const day=sorted().filter(b=>b.date===selDay);$('#dl').textContent='Jadwal '+B.dateLabel(selDay);
+ $('#dlist').innerHTML=day.map(b=>`<div class="row"><div><b>${b.slot}</b> · ${E(b.name)}<br><small>${E(B.svc(b.service).name)} bersama ${E(B.stf(b.staff).name)}</small></div><span class="badge b-${b.status}">${B.labels[b.status]}</span></div>`).join('')||'<div class="empty">Tidak ada reservasi di hari ini.</div>'}
+function customers(){const m={};L.forEach(b=>{const c=m[b.phone]||(m[b.phone]={name:b.name,phone:b.phone,n:0,last:''});c.n++;if(b.date>c.last)c.last=b.date});
+ $('#crows').innerHTML=Object.values(m).sort((a,b)=>b.last.localeCompare(a.last)).map(c=>`<tr><td><b>${E(c.name)}</b></td><td>${E(c.phone)}</td><td>${c.n}</td><td>${B.dateLabel(c.last)}</td></tr>`).join('')}
+function staff(){$('#srows').innerHTML=B.staff.map(s=>{const d=L.filter(b=>b.staff===s.id&&b.status==='completed'),r=d.reduce((n,b)=>n+B.price(b),0);return `<tr><td><b>${s.name}</b></td><td>${d.length}</td><td>${B.rp(r)}</td><td><b style="color:var(--rose)">${B.rp(Math.round(r*B.COMM))}</b></td></tr>`}).join('')}
+function render(){$('#title').textContent=titles[panel][0];$('#sub').textContent=titles[panel][1];({overview,appts,calendar,customers,staff})[panel]()}
+$('#q').oninput=appts;$('#sf').onchange=appts;
+$('#mp').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);calendar()};
+$('#mn').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);calendar()};
+$('#reset').onclick=()=>{L=B.seed();B.save(L);B.toast('Data contoh dikembalikan.');render()};
+window.addEventListener('storage',()=>{L=B.load();render()});
+render();
+</script></body></html>

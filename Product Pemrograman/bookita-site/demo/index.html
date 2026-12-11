@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fbe3ee">
+<title>Booking | BOOKITA Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="top"><a class="logo" href="../index.html">BOOKITA</a><span class="tag">Demo laman pelanggan</span><span class="sp"></span><a class="btn ghost sm" href="admin.html">Lihat dashboard admin</a></header>
+<main class="wrap">
+ <div class="intro"><h1 id="biz">Temcy Salon</h1><p>Pilih layanan, stylist, dan jam yang masih kosong. Slot yang sudah dipesan tidak bisa dipilih lagi, jadi jadwal tidak bentrok.</p></div>
+ <div class="cols">
+  <form class="card" id="form" novalidate>
+   <h3>Buat reservasi</h3>
+   <div class="grid2"><div class="field"><label for="name">Nama lengkap</label><input id="name" required placeholder="Nama lengkap"></div><div class="field"><label for="phone">Nomor WhatsApp</label><input id="phone" required inputmode="tel" placeholder="08xxxxxxxxxx"></div></div>
+   <div class="grid2"><div class="field"><label for="service">Layanan</label><select id="service" required></select></div><div class="field"><label for="staff">Stylist</label><select id="staff" required></select></div></div>
+   <div class="grid2"><div class="field"><label for="date">Tanggal</label><input type="date" id="date" required></div><div class="field"><label for="slot">Jam tersedia</label><select id="slot" required><option value="">Pilih layanan, stylist, dan tanggal</option></select></div></div>
+   <div class="note" id="avail" aria-live="polite">Pilih stylist dan tanggal untuk melihat jam kosong.</div>
+   <div class="field"><label for="notes">Catatan (opsional)</label><textarea id="notes" rows="2" placeholder="Ada permintaan khusus?"></textarea></div>
+   <div class="field"><label for="proof">Bukti bayar DP (opsional)</label><input type="file" id="proof" accept="image/*,.pdf"></div>
+   <button class="btn" style="width:100%" type="submit">Konfirmasi booking</button>
+  </form>
+  <aside class="card qr"><h3 style="margin:0">Bayar DP</h3><div class="dp" id="dp">Rp0</div><small style="color:var(--muted)">DP 30% dari harga layanan. Instruksi pembayaran dikirim admin lewat WhatsApp, dan booking terkonfirmasi setelah bukti bayar diverifikasi.</small></aside>
+ </div>
+ <form class="card look" id="look"><h3>Sudah booking? Cek statusnya</h3><div class="grid2"><div class="field"><label for="lc">Kode booking</label><input id="lc" required placeholder="Contoh: BK100100"></div><div class="field"><label for="lp">Nomor WhatsApp</label><input id="lp" required placeholder="Nomor WhatsApp"></div></div><button class="btn ghost" type="submit">Cek booking</button><div class="res" id="res" aria-live="polite"></div></form>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><div class="mark">✓</div><h2 style="font-size:1.8rem">Booking tercatat!</h2><p style="color:var(--muted)">Simpan kode booking ini.</p><div class="code" id="mcode">BK000000</div><div id="mdet" style="font-size:.92rem;color:var(--muted);margin-bottom:16px"></div><div style="display:grid;gap:8px"><a class="btn" href="admin.html">Lihat di dashboard admin</a><button class="btn ghost" id="mclose" type="button">Tutup</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+<script>
+const $=s=>document.querySelector(s),B=BK;
+$('#biz').textContent=B.biz();document.title='Booking di '+B.biz()+' | BOOKITA Demo';
+$('#service').innerHTML='<option value="">Pilih layanan</option>'+B.services.map(s=>`<option value="${s.id}">${s.name} (${B.rp(s.price)}, ${s.dur} mnt)</option>`).join('');
+$('#staff').innerHTML='<option value="">Pilih stylist</option>'+B.staff.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+$('#date').min=B.iso(0);$('#date').value=B.iso(1);
+function dp(){const v=$('#service').value;$('#dp').textContent=v?B.rp(Math.round(B.svc(v).price*B.DP)):'Rp0'}
+function slots(){const st=$('#staff').value,d=$('#date').value,l=B.load(),sel=$('#slot');
+ if(!st||!d){sel.innerHTML='<option value="">Pilih layanan, stylist, dan tanggal</option>';return}
+ let free=0;sel.innerHTML='<option value="">Pilih jam</option>'+B.slots.map(t=>{const full=B.taken(l,st,d,t);if(!full)free++;return `<option value="${t}" ${full?'disabled':''}>${t}${full?' (sudah dipesan)':''}</option>`}).join('');
+ const n=$('#avail');n.className='note'+(free?'':' err');n.textContent=free?free+' jam masih kosong untuk '+B.stf(st).name+' pada '+B.dateLabel(d)+'.':'Semua jam penuh. Coba stylist atau tanggal lain.'}
+['service'].forEach(i=>$('#'+i).addEventListener('change',dp));
+['staff','date'].forEach(i=>$('#'+i).addEventListener('change',slots));
+dp();slots();
+window.addEventListener('storage',slots);
+$('#form').addEventListener('submit',e=>{e.preventDefault();
+ const v={name:$('#name').value.trim(),phone:$('#phone').value.trim(),service:$('#service').value,staff:$('#staff').value,date:$('#date').value,slot:$('#slot').value,notes:$('#notes').value.trim()};
+ if(!v.name||!v.phone||!v.service||!v.staff||!v.date||!v.slot)return B.toast('Lengkapi semua kolom yang wajib diisi.');
+ const l=B.load();
+ if(B.taken(l,v.staff,v.date,v.slot)){slots();return B.toast('Jam itu baru saja dipesan orang lain. Silakan pilih jam lain.')}
+ const b={...v,code:'BK'+Math.floor(100000+Math.random()*900000),status:'pending',proof:$('#proof').files[0]?.name||'',created:Date.now()};
+ l.push(b);B.save(l);
+ $('#mcode').textContent=b.code;
+ $('#mdet').innerHTML=B.esc(B.svc(b.service).name)+' bersama '+B.esc(B.stf(b.staff).name)+'<br>'+B.dateLabel(b.date)+', pukul '+b.slot+'<br>DP: '+B.rp(Math.round(B.price(b)*B.DP));
+ $('#modal').classList.add('show');$('#form').reset();$('#date').value=B.iso(1);dp();slots()});
+$('#mclose').onclick=()=>$('#modal').classList.remove('show');
+$('#look').addEventListener('submit',e=>{e.preventDefault();
+ const c=$('#lc').value.trim().toUpperCase(),p=$('#lp').value.trim(),b=B.load().find(x=>x.code===c&&x.phone===p),r=$('#res');
+ r.innerHTML=b?`<span class="badge b-${b.status}">${B.labels[b.status]}</span> ${B.esc(B.svc(b.service).name)} bersama ${B.esc(B.stf(b.staff).name)}, ${B.dateLabel(b.date)} pukul ${b.slot}.`:'Booking tidak ditemukan. Periksa kode dan nomor WhatsApp.'});
+</script></body></html>
