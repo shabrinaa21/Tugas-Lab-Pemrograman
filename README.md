@@ -119,7 +119,7 @@ Lima website statis (HTML, CSS, dan JavaScript tanpa framework) yang dibangun da
 |---|---|---|---|---|
 | BOOKITA | Booking salon online dengan slot real-time dan dashboard admin | No. 37 | [`Product Pemrograman/BOOKITA/`](./Product%20Pemrograman/BOOKITA/) | [Buka](https://bookitasalon.netlify.app) |
 | ProyekIn | Platform proyek nyata dari UMKM dan komunitas untuk portofolio mahasiswa | No. 20 | [`Product Pemrograman/ProyekIn/`](./Product%20Pemrograman/ProyekIn/) | [Buka](https://sazkaaasaz-cpu.github.io/PROYEKIN/)] |
-| LOKA | Dashboard pesanan dari semua kanal penjualan dalam satu tempat | No. 46 | [`Product Pemrograman/LOKA/`](./Product%20Pemrograman/LOKA/) | [Buka](https://shabrinaa21.github.io/Loka/) |
+| LOKA | Dashboard pesanan dari semua kanal penjualan dalam satu tempat | No. 46 | [`Product Pemrograman/LOKA/`](./Product%20Pemrograman/LOKA/) | [Buka](https://shabrinaa21.github.io/LOKA-App/) |
 | KerjaKita | Dashboard mencari pekerjaan part-time | No. 22 | [`Product Pemrograman/KerjaKita/`](./Product%20Pemrograman/KerjaKita/) | [Buka](https://alyciasandra.github.io/Lab.-Pemrograman/) |
 | KALA | Kalender konten terpadu dan pelacakan leads untuk UMKM | No. 16 | [`Product Pemrograman/KALA/`](./Product%20Pemrograman/KALA/) | [Buka](https://shabrinaa21.github.io/LOKA-App/) |
 
