@@ -128,8 +128,10 @@
   window.kkOpenLogin = (m = 'login') => { mode = m; show(); };
   window.kkLogout = async () => {
     if (!window.kkCurrentUser) return window.kkOpenLogin();
-    const { error } = await client.auth.signOut();
-    if (error) alert(error.message); else if (typeof toast === 'function') toast('Kamu sudah logout');
+    cf('Yakin mau logout?', async () => {
+      const { error } = await client.auth.signOut();
+      if (error) alert(error.message); else toast('Kamu sudah logout');
+    });
   };
 
   // Pojok kanan atas: tombol "Login" untuk guest, inisial nama untuk yang sudah login
