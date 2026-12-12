@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="side" id="sd"></div>
@@ -23,10 +23,12 @@
     <div id="pg"></div>
   </div>
   <div id="tt"></div>
-  
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+  <div id="auth-root" style="position:fixed;inset:0;z-index:9999;pointer-events:none"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js?v=4"></script>
+  <script src="db.js?v=4"></script>
+  <script src="auth.js?v=6"></script>
 </body>
 </html>
-
