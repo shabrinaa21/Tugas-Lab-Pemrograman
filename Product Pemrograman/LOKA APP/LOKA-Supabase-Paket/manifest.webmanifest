@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "LOKA — Order Management Workspace",
+  "short_name": "LOKA",
+  "description": "Kelola pesanan, produk, stok, dan keuangan UMKM dalam satu workspace.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2fc",
+  "theme_color": "#2c1450",
+  "icons": [
+    {
+      "src": "./icons/loka-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/loka-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
