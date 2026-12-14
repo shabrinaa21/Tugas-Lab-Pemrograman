@@ -5,7 +5,7 @@
     { id: 'bookita', name: 'BOOKITA', problem: 'MASALAH NO. 37', description: 'Booking salon online dengan slot real-time dan dashboard admin.', url: 'https://belaivanto-coder.github.io/bookita-salon.booking/', icon: '✳', style: 'bookita' },
     { id: 'proyekin', name: 'ProyekIn', problem: 'MASALAH NO. 20', description: 'Platform proyek nyata dari UMKM dan komunitas untuk portofolio mahasiswa.', url: 'https://nisazkasyaulahapsari-tech.github.io/s/', icon: '↗', style: 'proyekin' },
     { id: 'loka', name: 'LOKA', problem: 'MASALAH NO. 46', description: 'Dashboard pesanan dari semua kanal penjualan dalam satu tempat.', url: 'https://shabrinaa21.github.io/Loka/', icon: '◈', style: 'loka' },
-    { id: 'kerjakita', name: 'KerjaKita', problem: 'MASALAH NO. 22', description: 'Dashboard untuk mencari pekerjaan part-time.', url: 'https://alyciasandra.github.io/Website-KerjaKita/app.html', icon: '⌁', style: 'kerjakita' },
+    { id: 'kerjakita', name: 'KerjaKita', problem: 'MASALAH NO. 22', description: 'Dashboard untuk mencari pekerjaan part-time.', url: 'https://alyciasandra.github.io/Website-KerjaKita/', icon: '⌁', style: 'kerjakita' },
     { id: 'kala', name: 'KALA', problem: 'MASALAH NO. 16', description: 'Kalender konten terpadu dan pelacakan leads untuk UMKM.', url: 'https://shabrinaa21.github.io/Tugas-Lab-Pemrograman/Product%20Pemrograman/KALA/admin.html', icon: '✦', style: 'kala' }
   ];
   const STORAGE_KEY = 'kelompok3-portal-vote-v1';
